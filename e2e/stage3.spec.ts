@@ -59,6 +59,17 @@ test('Jährliche Fixkosten mit Fälligkeitsmonat zeigen Rücklage und Fälligkei
   // Vorlage wurde mitten im Zyklus angelegt → Hinweis auf die Lücke
   await expect(row).toContainText('fehlen voraussichtlich');
   await expect(page.locator('.sub', { hasText: 'Kfz-Versicherung' })).toContainText('≈ 38,33 €');
+  if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/offen.png` });
+  // Rücklagen lassen sich einklappen (Kopfzeile antippen), das bleibt gemerkt
+  await page.getByRole('button', { name: 'Rücklagen zuklappen' }).click();
+  await expect(row).toHaveCount(0);
+  if (process.env.SHOT_DIR) { await page.waitForTimeout(400); await page.screenshot({ path: `${process.env.SHOT_DIR}/zu.png` }); }
+  await page.reload();
+  await page.getByRole('button', { name: 'Fixkosten', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Rücklagen für jährliche Zahlungen' })).toBeVisible();
+  await expect(row).toHaveCount(0);
+  await page.getByRole('heading', { name: 'Rücklagen für jährliche Zahlungen' }).click();
+  await expect(row).toBeVisible();
 });
 
 test('Alltag zeigt alle Kategorien, Einklappen bleibt gemerkt', async ({ page }) => {

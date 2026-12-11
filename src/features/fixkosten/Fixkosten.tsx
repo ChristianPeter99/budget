@@ -41,6 +41,8 @@ export function Fixkosten({ onEdit, onNew }: { onEdit: (r: Recurring) => void; o
   const { run } = useStore();
   const sumShown = useCountUp(sum);
   const fold = useCollapsed('fix');
+  const resFold = useCollapsed('fixres');
+  const resShut = resFold.isCollapsed('all');
   const [detail, setDetail] = useState(false);
   const [sortMode, setSortMode] = useSortMode('fix');
   const [sortOpen, setSortOpen] = useState(false);
@@ -78,7 +80,12 @@ export function Fixkosten({ onEdit, onNew }: { onEdit: (r: Recurring) => void; o
 
       {upcoming.length > 0 && (
         <div className="card flush">
-          <div className="sec"><h2>Rücklagen für jährliche Zahlungen</h2></div>
+          {/* Einklappbar, auf diesem Gerät gemerkt */}
+          <div className="sec secfold" onClick={() => resFold.toggle('all')}>
+            <h2>Rücklagen für jährliche Zahlungen</h2>
+            <CollapseBtn name="Rücklagen" collapsed={resShut} onClick={() => resFold.toggle('all')} />
+          </div>
+          <Collapse open={!resShut}>
           {upcoming.map(({ r, res }) => (
             <button className="hbar clickrow" key={r.id} onClick={() => onEdit(r)}>
               <div className="sp"><b>{r.name}</b><span className={'amt' + (res.due.monthsAway === 0 ? ' warn' : '')}>{formatEUR(res.yearlyCents)}</span></div>
@@ -90,6 +97,7 @@ export function Fixkosten({ onEdit, onNew }: { onEdit: (r: Recurring) => void; o
               {res.shortfallCents > 0 && <span className="mini warn">Bis zur Fälligkeit fehlen voraussichtlich {formatEUR(res.shortfallCents)}, weil der Zyklus nicht vollständig angespart wurde.</span>}
             </button>
           ))}
+          </Collapse>
         </div>
       )}
 

@@ -482,6 +482,8 @@ html{background:#000}
 /* Überschriften von Abschnitten direkt auf Schwarz, Inhalt darunter in der Karte */
 .card.flush:has(>.sec:first-child){background:none;overflow:visible;border-radius:0}
 .card.flush:has(>.sec:first-child)>.sec{padding:var(--s2) var(--s1) var(--s2)}
+/* Rücklagen: Kopf zum Einklappen */
+.card.flush:has(>.sec:first-child)>.sec.secfold{padding-top:0;padding-bottom:0;cursor:pointer}
 .card.flush:has(>.sec:first-child)>*:not(.sec){background:var(--card)}
 .panel .card.flush:has(>.sec:first-child)>*:not(.sec){background:#141417}
 .card.flush:has(>.sec:first-child)>.sec+*{border-top:0;border-top-left-radius:var(--r-card);border-top-right-radius:var(--r-card)}
